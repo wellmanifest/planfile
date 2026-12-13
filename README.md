@@ -18,3 +18,24 @@ See [docs/standard/PLANFILE-INDEX.md](docs/standard/PLANFILE-INDEX.md) for the s
 
 A reference instance of this index lives at `~/github/wellmanifest/.planfile/` in this
 organization's workspace.
+
+## Activity registry
+
+The workspace can also generate a selection registry from local user activity instead
+of maintaining a separate hand-written repository list. The selection is governed by
+the canonical Policy DSL profile in
+[`profiles/workspace-activity.policy`](profiles/workspace-activity.policy); the
+reference generator scans Git checkouts, leases and dirty state and emits
+`wellmanifest.planfile/activity-registry/v1`, an OneDev account-inventory projection,
+or a compact Planfile selection list.
+
+```bash
+python3 scripts/activity_registry.py ~/github/wellmanifest \
+  --user tom-sapletta-com \
+  --mode recent --recent-days 7 --format activity
+```
+
+See [docs/standard/ACTIVITY-REGISTRY.md](docs/standard/ACTIVITY-REGISTRY.md) for the
+policy, facts, projections and authority boundary. The generator is read-only and
+does not replace protected registries or authorize synchronization.
+
