@@ -38,4 +38,3 @@ python3 scripts/activity_registry.py ~/github/wellmanifest \
 See [docs/standard/ACTIVITY-REGISTRY.md](docs/standard/ACTIVITY-REGISTRY.md) for the
 policy, facts, projections and authority boundary. The generator is read-only and
 does not replace protected registries or authorize synchronization.
-
